@@ -1,0 +1,42 @@
+# OPTIONAL — Phase 3 "premium" add-on: animated snake-game contribution graph.
+#
+# Setup:
+# 1. In your shaahir27/shaahir27 repo, create the file:
+#      .github/workflows/snake.yml
+#    and paste everything below this line into it.
+# 2. Push to GitHub — the Action runs automatically (daily + on push to main)
+#    and commits an SVG to an "output" branch.
+# 3. Add this line to your README wherever you'd like the animation:
+#      ![Snake animation](https://raw.githubusercontent.com/shaahir27/shaahir27/output/github-contribution-grid-snake.svg)
+
+name: Generate Snake Animation
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # once a day
+  workflow_dispatch: {}
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate snake animation
+        uses: Platane/snk@v3
+        with:
+          github_user_name: shaahir27
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Push output to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
